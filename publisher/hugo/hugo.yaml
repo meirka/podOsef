@@ -14,6 +14,7 @@ params:
   itunesOwnerName: "Owner name in rss"
   itunesOwnerEmail: "Owner email in rss"
   itunesKeywords: "keywords,podcast,system"
+  itunesAuthor: "Author goes here"
   headerLinks:
     - url: "https://github.com/meirka/podOsef"
       text: "header links"

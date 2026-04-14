@@ -8,6 +8,7 @@
         <itunes:explicit>{{ site.Params.itunesExplicit }}</itunes:explicit>
         <itunes:image href="{{ absURL "media/covers/rss_cover.jpg" }}"/>
         <itunes:keywords>{{ site.Params.itunesKeywords }}</itunes:keywords>
+        <itunes:author>{{ site.Params.itunesAuthor }}</itunes:author>
 
         {{- range site.Params.itunesCategories }}
         <itunes:category text="{{ .text }}">

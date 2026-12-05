@@ -75,7 +75,8 @@ while IFS= read -r -d '' mp3; do
   base="$(basename "$mp3")"
   stem="${base%.[mM][pP]3}"
   json_path="$json_dir/$stem.json"
-  if [[ ! -f "$json_path" ]]; then
+  if [[ ! -f "$json_path" || "$mp3" -nt "$json_path" ]] ||
+     [[ -n "$(find "$mp3" -cnewer "$json_path" -print)" ]]; then
     missing+=("$mp3")
   fi
 done < <(find "$mp3_dir" -type f -iname '*.mp3' -print0)

@@ -32,7 +32,7 @@ The system is containerized and can be launched with a simple Docker Compose set
 ```yaml
 services:
   publisher:
-    image: ghcr.io/meirka/podosef-publisher:v26.2.14.1
+    image: ghcr.io/meirka/podosef-publisher:v26.12.5
     volumes:
       - ./data/publisher:/work/publisher/hugo
       - ./data/media:/srv/media
@@ -40,7 +40,7 @@ services:
 
   # Downloader is optional if you want an archive/backup of a remote podcast feed
   downloader:
-    image: ghcr.io/meirka/podosef-downloader:v26.2.14.1
+    image: ghcr.io/meirka/podosef-downloader:v26.12.5
     environment:
       MAIN_CDN_SERVER: "https://feed.rcmp.cloud"  # Remote feed URL
       CHECK_CDN_TIME: "3600"
@@ -48,7 +48,7 @@ services:
       - ./data/media:/srv/media
 
   nginx:
-    image: ghcr.io/meirka/podosef-nginx:v26.2.14.1
+    image: ghcr.io/meirka/podosef-nginx:v26.12.5
     ports:
       - "80:80"
     volumes:
